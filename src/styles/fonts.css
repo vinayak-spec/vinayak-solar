@@ -1,0 +1,33 @@
+/* @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"); */
+/* --- INTER --- */
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/Inter.ttf") format("ttf"); /* Adjust path/filename */
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* --- ORBITRON --- */
+@font-face {
+    font-family: "Orbitron";
+    src: url("fonts/Orbitron.ttf") format("ttf");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* --- SPACE GROTESK --- */
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("fonts/SpaceGrotesk.ttf") format("ttf");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+:root {
+    --font-inter: "Inter", sans-serif;
+    --font-orbitron: "Orbitron", monospace;
+    --font-space: "Space Grotesk", sans-serif;
+}
+

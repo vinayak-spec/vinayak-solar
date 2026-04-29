@@ -1,0 +1,817 @@
+@import "./fonts.css";
+@import "./tailwind.css";
+@import "./theme.css";
+
+/* ============================================
+   VINAYAK SOLAR SYSTEM — GLOBAL STYLES v2
+   ============================================ */
+
+html {
+    scroll-behavior: smooth;
+    font-family: var(--font-inter);
+}
+
+body {
+    background: #03071a;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 4px;
+}
+::-webkit-scrollbar-track {
+    background: #03071a;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #f59e0b, #06b6d4);
+    border-radius: 10px;
+}
+
+/* ============================================
+   GLASSMORPHISM — RICH COLORED VARIANTS
+   ============================================ */
+
+.glass {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(120, 160, 255, 0.04) 50%,
+        rgba(255, 255, 255, 0.03) 100%
+    );
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+        0 8px 40px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.glass-medium {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(100, 140, 255, 0.06) 50%,
+        rgba(255, 255, 255, 0.05) 100%
+    );
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 12px 50px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.glass-strong {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.13) 0%,
+        rgba(80, 120, 255, 0.09) 50%,
+        rgba(255, 255, 255, 0.07) 100%
+    );
+    backdrop-filter: blur(30px) saturate(200%);
+    -webkit-backdrop-filter: blur(30px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 16px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.glass-light {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: #050b1a;
+}
+
+.glass-navbar {
+    background: rgba(3, 7, 26, 0.82);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================
+   GRADIENT TEXT — VIVID PALETTE
+   ============================================ */
+
+.gradient-text {
+    background: linear-gradient(135deg, #fbbf24 0%, #f97316 40%, #ef4444 70%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.3));
+}
+
+.gradient-text-solar {
+    background: linear-gradient(135deg, #fde68a, #f59e0b, #f97316, #fb923c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.4));
+}
+
+.gradient-text-security {
+    background: linear-gradient(135deg, #67e8f9, #06b6d4, #60a5fa, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 16px rgba(6, 182, 212, 0.4));
+}
+
+.gradient-text-white {
+    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 60%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================
+   3D CARD EFFECTS — DRAMATIC DEPTH
+   ============================================ */
+
+.card-3d {
+    transform-style: preserve-3d;
+    transition:
+        transform 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+        box-shadow 0.45s ease;
+    will-change: transform;
+}
+
+.card-3d:hover {
+    transform: perspective(900px) rotateX(-6deg) rotateY(7deg) translateZ(30px) scale(1.02);
+    box-shadow:
+        20px 30px 80px rgba(0, 0, 0, 0.6),
+        -4px -4px 20px rgba(255, 255, 255, 0.03),
+        0 0 60px rgba(245, 158, 11, 0.08),
+        0 0 120px rgba(6, 182, 212, 0.05);
+}
+
+/* Light-sweep shimmer inside card on hover */
+.card-3d::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.04) 45%,
+        rgba(255, 255, 255, 0.08) 50%,
+        rgba(255, 255, 255, 0.04) 55%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.card-3d:hover::after {
+    opacity: 1;
+}
+
+/* ============================================
+   BUTTON STYLES — VIVID NEON
+   ============================================ */
+
+.btn-solar {
+    background: linear-gradient(135deg, #f59e0b 0%, #f97316 60%, #fb923c 100%);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow:
+        0 4px 24px rgba(245, 158, 11, 0.35),
+        0 0 0 0 rgba(245, 158, 11, 0);
+}
+
+.btn-solar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #fbbf24, #f97316, #fb923c);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn-solar::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.25);
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+    pointer-events: none;
+}
+
+.btn-solar:hover::before {
+    opacity: 1;
+}
+.btn-solar:hover::after {
+    left: 130%;
+}
+
+.btn-solar:hover {
+    box-shadow:
+        0 8px 40px rgba(245, 158, 11, 0.6),
+        0 0 80px rgba(245, 158, 11, 0.2),
+        0 0 0 1px rgba(245, 158, 11, 0.4);
+    transform: translateY(-3px) scale(1.01);
+}
+
+.btn-security {
+    background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 4px 24px rgba(6, 182, 212, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-security::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+    pointer-events: none;
+}
+
+.btn-security:hover::after {
+    left: 130%;
+}
+
+.btn-security:hover {
+    box-shadow:
+        0 8px 40px rgba(6, 182, 212, 0.55),
+        0 0 80px rgba(6, 182, 212, 0.2);
+    transform: translateY(-3px) scale(1.01);
+}
+
+.btn-outline-solar {
+    background: transparent;
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-outline-solar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(249, 115, 22, 0.08));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn-outline-solar:hover::before {
+    opacity: 1;
+}
+
+.btn-outline-solar:hover {
+    border-color: #f59e0b;
+    color: #fbbf24;
+    box-shadow:
+        0 0 24px rgba(245, 158, 11, 0.35),
+        0 0 60px rgba(245, 158, 11, 0.1),
+        inset 0 0 20px rgba(245, 158, 11, 0.05);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   GLOW EFFECTS — NEON INTENSITY
+   ============================================ */
+
+.glow-amber {
+    box-shadow:
+        0 0 20px rgba(245, 158, 11, 0.4),
+        0 0 50px rgba(245, 158, 11, 0.15),
+        0 0 100px rgba(245, 158, 11, 0.07);
+}
+
+.glow-cyan {
+    box-shadow:
+        0 0 20px rgba(6, 182, 212, 0.4),
+        0 0 50px rgba(6, 182, 212, 0.15),
+        0 0 100px rgba(6, 182, 212, 0.07);
+}
+
+.glow-purple {
+    box-shadow:
+        0 0 20px rgba(139, 92, 246, 0.4),
+        0 0 50px rgba(139, 92, 246, 0.15),
+        0 0 100px rgba(139, 92, 246, 0.07);
+}
+
+/* ============================================
+   ANIMATED GRADIENT BORDER
+   ============================================ */
+
+@keyframes border-rotate {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.gradient-border {
+    position: relative;
+    border-radius: inherit;
+}
+
+.gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(135deg, #f59e0b 0%, #06b6d4 35%, #8b5cf6 65%, #f59e0b 100%);
+    background-size: 300% 300%;
+    animation: border-rotate 4s ease infinite;
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0.7;
+}
+
+/* ============================================
+   BACKGROUND EFFECTS
+   ============================================ */
+
+.mesh-bg {
+    background:
+        radial-gradient(ellipse at 20% 20%, rgba(245, 158, 11, 0.14) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 70%, rgba(6, 182, 212, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 60% 10%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 40% 90%, rgba(16, 185, 129, 0.08) 0%, transparent 50%), #03071a;
+}
+
+/* ============================================
+   ANIMATED MARQUEE
+   ============================================ */
+
+@layer components {
+    @keyframes marquee {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    .marquee-track {
+        animation: marquee 25s linear infinite;
+    }
+
+    .marquee-track:hover {
+        animation-play-state: paused;
+    }
+}
+/* ============================================
+   FLOATING ANIMATION
+   ============================================ */
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    33% {
+        transform: translateY(-10px) rotate(0.5deg);
+    }
+    66% {
+        transform: translateY(-5px) rotate(-0.5deg);
+    }
+}
+
+.animate-float {
+    animation: float 5s ease-in-out infinite;
+}
+
+/* ============================================
+   PULSE GLOW
+   ============================================ */
+
+@keyframes pulse-glow {
+    0%,
+    100% {
+        box-shadow:
+            0 0 20px rgba(245, 158, 11, 0.3),
+            0 0 40px rgba(245, 158, 11, 0.1);
+    }
+    50% {
+        box-shadow:
+            0 0 40px rgba(245, 158, 11, 0.7),
+            0 0 80px rgba(245, 158, 11, 0.25),
+            0 0 120px rgba(245, 158, 11, 0.1);
+    }
+}
+
+.pulse-glow {
+    animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+/* ============================================
+   SHIMMER LOADING
+   ============================================ */
+
+.shimmer {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.03) 0%,
+        rgba(255, 255, 255, 0.09) 50%,
+        rgba(255, 255, 255, 0.03) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* ============================================
+   SECTION STYLES
+   ============================================ */
+
+.section-padding {
+    padding: 6rem 1.5rem;
+}
+
+.section-heading {
+    font-family: var(--font-orbitron);
+    letter-spacing: 0.02em;
+}
+
+/* ============================================
+   PARALLAX CONTAINER
+   ============================================ */
+
+.parallax-container {
+    overflow: hidden;
+    position: relative;
+}
+
+/* ============================================
+   LOADING / PAGE LOADER
+   ============================================ */
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   MOBILE MENU
+   ============================================ */
+
+.mobile-menu-overlay {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* ============================================
+   PWA INSTALL BANNER
+   ============================================ */
+
+.pwa-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    width: calc(100% - 40px);
+    max-width: 500px;
+}
+
+/* ============================================
+   PROJECT CARD — HOVER OVERLAY
+   ============================================ */
+
+.project-card {
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.4s ease;
+}
+
+.project-card:hover {
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.7),
+        0 0 40px rgba(245, 158, 11, 0.1);
+}
+
+.project-card .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(3, 7, 26, 0.97) 0%,
+        rgba(3, 7, 26, 0.5) 50%,
+        rgba(3, 7, 26, 0.1) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+}
+
+.project-card:hover .overlay {
+    opacity: 1;
+}
+
+.project-card img {
+    transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.project-card:hover img {
+    transform: scale(1.08);
+}
+
+/* ============================================
+   FORM STYLES
+   ============================================ */
+
+.form-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    width: 100%;
+    transition: all 0.3s ease;
+    font-family: var(--font-inter);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: rgba(245, 158, 11, 0.6);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 0 0 3px rgba(245, 158, 11, 0.12),
+        0 0 20px rgba(245, 158, 11, 0.1);
+}
+
+.form-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================
+   TESTIMONIAL CARD
+   ============================================ */
+
+.testimonial-card {
+    position: relative;
+}
+
+.testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: -15px;
+    left: 16px;
+    font-size: 7rem;
+    font-family: serif;
+    color: rgba(245, 158, 11, 0.12);
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* ============================================
+   STATS SECTION
+   ============================================ */
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+        box-shadow 0.35s ease;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.6), transparent);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.stat-card:hover::before {
+    opacity: 1;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 65%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.stat-card:hover::after {
+    opacity: 1;
+}
+
+/* ============================================
+   PROCESS TIMELINE
+   ============================================ */
+
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #f59e0b, #06b6d4, #8b5cf6);
+    transform: translateX(-50%);
+}
+
+/* ============================================
+   FONT UTILITIES
+   ============================================ */
+
+.font-tech {
+    font-family: var(--font-orbitron);
+}
+.font-space {
+    font-family: var(--font-space);
+}
+
+/* ============================================
+   SCROLLBAR HIDE
+   ============================================ */
+
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* ============================================
+   LIGHT MODE — COMPREHENSIVE TEXT OVERRIDES
+   ============================================ */
+
+/*
+ * Tailwind `text-white` and `text-white/X` are hardcoded to white.
+ * In light mode we remap them to dark readable colors using
+ * high-specificity + !important attribute selectors.
+ * Order matters: generic rule first, specifics after so last-rule wins.
+ */
+
+/* Catch-all: any element with 'text-white' anywhere in its class → very dark */
+.light-mode [class*="text-white"] {
+    color: #0f172a !important;
+}
+
+/* High opacity 70-95 → dark slate */
+.light-mode [class*="text-white/7"],
+.light-mode [class*="text-white/8"],
+.light-mode [class*="text-white/9"] {
+    color: #1e293b !important;
+}
+
+/* Medium opacity 50-65 → medium slate */
+.light-mode [class*="text-white/5"],
+.light-mode [class*="text-white/6"] {
+    color: #475569 !important;
+}
+
+/* Lower opacity 30-45 → muted slate */
+.light-mode [class*="text-white/3"],
+.light-mode [class*="text-white/4"] {
+    color: #64748b !important;
+}
+
+/* Faint opacity 10-25 → very muted */
+.light-mode [class*="text-white/1"],
+.light-mode [class*="text-white/2"] {
+    color: #94a3b8 !important;
+}
+
+/* Gradient text classes use -webkit-text-fill-color so color is irrelevant */
+
+/* ============================================
+   LIGHT MODE — SURFACE & BACKGROUND OVERRIDES
+   ============================================ */
+
+/* Navbar in light mode */
+.light-mode .glass-navbar {
+    background: rgba(238, 242, 255, 0.92) !important;
+    border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Footer in light mode */
+.light-mode footer {
+    background: linear-gradient(to bottom, transparent 0%, #dde4f5 10%) !important;
+    border-top-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Section badges / pill labels */
+.light-mode [style*="rgba(245,158,11,0.1)"],
+.light-mode [style*="rgba(245,158,11, 0.1)"] {
+    background: rgba(245, 158, 11, 0.12) !important;
+}
+
+/* Project card bottom panel */
+.light-mode .project-card > div:last-child {
+    background: rgba(238, 242, 255, 0.97) !important;
+}
+
+/* Why-us / feature item cards */
+.light-mode [style*="rgba(255,255,255,0.03)"] {
+    background: rgba(15, 23, 42, 0.04) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* CTA section */
+.light-mode [style*="rgba(245,158,11,0.15)"] {
+    background: linear-gradient(
+        135deg,
+        rgba(245, 158, 11, 0.1),
+        rgba(6, 182, 212, 0.07),
+        rgba(139, 92, 246, 0.08)
+    ) !important;
+}
+
+/* Testimonial / glass cards border in light mode */
+.light-mode [style*="rgba(255,255,255,0.08)"] {
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Mobile menu drawer */
+.light-mode [style*="rgba(5, 11, 26, 0.98)"],
+.light-mode [style*="rgba(5,11,26,0.98)"] {
+    background: rgba(238, 242, 255, 0.98) !important;
+    border-left-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-mode [style*="rgba(5, 11, 26, 0.7)"],
+.light-mode [style*="rgba(5,11,26,0.7)"] {
+    background: rgba(15, 23, 42, 0.5) !important;
+}
+
+/* Scrollbar track in light mode */
+.light-mode ::-webkit-scrollbar-track {
+    background: #eef2ff;
+}
+
+/* Marquee banner in light mode */
+.light-mode .marquee-track span,
+.light-mode .marquee-track div {
+    color: #475569 !important;
+}
+
+/* Border-white utilities */
+.light-mode [class*="border-white"] {
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* bg-white opacity utilities on light */
+.light-mode [class*="bg-white/"] {
+    background: rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Dividers */
+.light-mode [style*="border-top: 1px solid rgba(255,255,255"],
+.light-mode [style*="borderTop: '1px solid rgba(255,255,255"] {
+    border-top-color: rgba(0, 0, 0, 0.07) !important;
+}
+
